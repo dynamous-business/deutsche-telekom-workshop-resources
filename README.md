@@ -22,11 +22,11 @@ principles work in any pipeline.
 |---|---|---|
 | 14:00 | Opening | Three questions, what a factory is, the factory in one picture |
 | 14:15 | 1 · The foundation | The AI layer every agent reads, and the loop each step runs |
-| 14:35 | 2 · The spec | What makes a spec good, testing it before anyone builds, intake. Exercises 1 and 2 |
-| 15:55 | Break | |
-| 16:05 | 3 · Confidence | Track the item, not the run; three checks and a verdict. Exercise 3 |
-| 16:45 | 4 · Human on the loop | Good questions from agents, and answering each one once |
-| 17:05 | 5 · Improve or extend itself | Discoveries today, signals from outside next. Exercise 4 |
+| 14:30 | 2 · The spec | What makes a spec good, testing it before anyone builds, intake. Exercises 1 and 2 |
+| 15:45 | Break | |
+| 15:55 | 3 · Confidence | Track the item, not the run; three checks and a verdict. Exercise 3 |
+| 16:35 | 4 · Human on the loop | Good questions from agents, and answering each one once |
+| 16:50 | 5 · Improve or extend itself | The factory improving the factory, work it finds while building, work from outside signals. Exercise 4 |
 | 17:45 | Monday, and questions | |
 
 ---
@@ -88,14 +88,15 @@ For step 4: save it as `.claude/references/review-policy.md`, and add one line t
 
 You leave with a first review policy for your codebase, and one rule moved from prose into a check.
 
-### Exercise 4 · Pick your first lane (10 min)
-Where could a factory start for your team, and on which rung?
-1. Pick one kind of work you'd hand to a factory first.
-2. How cheaply can a test prove that work is right?
-3. Which rung does it start on, and what would move it up?
-4. What's the one question it must always bring to you?
+### Exercise 4 · Close your loops (10 min)
+How your pipeline gets better, and where its next work comes from.
+1. Take one miss from last week: patch, or fix the system? Where would the fix live?
+2. Pick three numbers you'd track about the pipeline itself.
+3. Pick one outside signal you'd trust to propose work.
+4. Which rung does that lane start on, and what moves it up?
 
-You leave with a first lane, its starting rung, and the evidence that would let it climb.
+You leave with one system fix, three numbers to watch, and a first lane for work from outside. If you have logs
+from your own agent runs, the `opportunity-scan` skill can do step 1 for you: point it at one run, or at a few weeks.
 
 ---
 

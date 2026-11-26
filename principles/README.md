@@ -111,18 +111,39 @@ Each section points to its diagram in [`../diagrams/`](../diagrams/). D1 shows t
 
 Templates for rulings and policies: [`../templates/factory/policy/`](../templates/factory/policy/).
 
-## 6. Improve or extend itself (diagram D7)
+## 6. Improve or extend itself (diagrams D8, D7)
 
-- **Built today:**
-  - Agents note what they see outside their task. They never fix it in place.
-  - A manager agent sorts the list by your project's taste: file it, fold it in, hold it, or drop it.
-  - Filed work comes back through intake.
-- **Where it's going:** signals from outside (metrics, feedback, chat) lead an agent to propose a work order. You
-  approve it, then it runs. The order is the boundary.
-- **Autonomy is earned one lane at a time:**
-  1. Suggest only.
-  2. Build what you pick.
-  3. Ship in one lane.
-  4. Decide inside your limits.
+Three loops, at three different stages. All new work lands in your tracker, and you order it. Nothing enters on its
+own.
 
-  Climb when its picks keep matching yours.
+**1. Improve: the factory fixes the factory (D8).** The factory measures itself today; a person makes the change.
+- **Two loops.** The inner loop ships items. The outer loop changes the factory. Go in reactively, after one miss
+  ("what would have prevented this?"), or proactively, every few weeks ("what keeps costing us?").
+- **Patch the bug, or fix the system.** If the same kind of miss will happen again, the fix is a ruling, a policy
+  line, a stage prompt, a spec template line, or a check. If it must never happen, make it a check or a hook.
+- **Measure the factory, not just the code.** Rounds to ready, sent back vs noted, recommendations taken, overrules
+  by stage, what a shadow would have done vs what happened, cost and time per item. Read each as a question.
+- **Every overrule is a missing sentence.** Log every time you do something other than what a stage said, with why
+  and what kind (scope, wrong, better fix, policy, taste). The same kind, again and again, is a line missing from
+  that stage's prompt or policy.
+- **Change the factory like code.** One change at a time, in shadow first, judged on the items it delivers. Keep it
+  if it holds up; remove it if it doesn't.
+
+**2. Extend: work it finds while building (D7, built today).**
+- Agents note what they see outside their task. They never fix it in place: the change would grow and stop being
+  one item.
+- After a change lands, a manager agent reads the notes as reports, not facts: it checks them against the code,
+  merges duplicates, and folds what's already open. Real bugs first, a few per change.
+- What it files is a real issue: outcome, problem, why it matters, what must hold, how it's accepted.
+
+**3. Extend: work from outside signals (D7, not built yet).** Metrics, feedback and chat lead an agent to propose a
+work order. You approve it, then it runs. The order is the boundary. After it lands, watch the same signal: if it
+didn't move, the work comes back as a new item.
+
+**Autonomy is earned one lane at a time:**
+1. Suggest only.
+2. Build what you pick.
+3. Ship in one lane.
+4. Decide inside your limits.
+
+Climb when its picks keep matching yours.
