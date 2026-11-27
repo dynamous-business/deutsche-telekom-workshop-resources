@@ -204,7 +204,7 @@ session.
 ## Three things to try next week
 
 1. **Stress-test your next spec** before anyone builds from it, and let the agent decide the small gaps.
-2. **Write down your review rules:** what sends work back, and what's only a note.
+2. **Write your review policy:** what sends work back, and what's only a note.
 3. **Track one piece of work as an item,** with every decision and answer kept with it, not in a chat log.
 
 ---

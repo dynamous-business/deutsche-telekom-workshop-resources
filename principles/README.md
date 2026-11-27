@@ -55,7 +55,15 @@ Each section points to its diagram in [`../diagrams/`](../diagrams/). D1 shows t
 
   Move up a step once you've stopped changing its answers at the step you're on.
 
-## 3. Factory design: intake (diagram D3)
+## 3. Factory design: policy and intake (diagram D3)
+
+- **Policy tells each stage what you would decide.** Your rules file says how code is written; a stage's prompt says
+  how to do the job and is the same for every project; policy says what you'd decide at that stage (what's worth
+  building, what sends a change back, what may land without asking). One file per stage, and yours wins over the
+  factory's default. Want the factory to behave differently? Change a policy line, not the factory.
+- **Policy is the dial.** A question you keep answering becomes a policy line; an overrule you keep making means one
+  is missing; a land policy that matches your calls in shadow is how a factory earns the right to merge alone.
+  Templates: [`../templates/factory/policy/`](../templates/factory/policy/).
 
 - **Three questions before anything is built:**
   1. Is it worth building?
