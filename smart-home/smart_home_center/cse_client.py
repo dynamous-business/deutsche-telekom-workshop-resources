@@ -22,7 +22,7 @@ from email.utils import parsedate_to_datetime
 
 import httpx
 
-DEFAULT_CSE_URL = "http://192.168.2.230:8080/cse-in"
+DEFAULT_CSE_URL = "http://127.0.0.1:8080/cse-in"
 CSE_URL_ENV_VAR = "CSE_URL"
 DEFAULT_ORIGINATOR = "CAdmin"
 RELEASE_VERSION = "4"

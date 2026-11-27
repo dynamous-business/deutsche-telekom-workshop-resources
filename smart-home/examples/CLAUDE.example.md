@@ -29,8 +29,8 @@ release/             # Plug watch brief + spec. Plan content, not rules. The spe
   is older and returns `{success, error}` with no `kind`; don't copy its shape.
 - **Read-only toward devices:** the dashboard and its tiles only GET. Writing to a CSE happens only through
   `tools/seed_shelly.sh` against a local hub.
-- **`CSE_URL` always set:** `DEFAULT_CSE_URL` in `cse_client.py` is the production hub (`192.168.2.230`). Any
-  local run or ad-hoc script sets `CSE_URL` explicitly, e.g. `http://127.0.0.1:8080/cse-in`.
+- **`CSE_URL` for any real hub:** `DEFAULT_CSE_URL` in `cse_client.py` is a local hub (`http://127.0.0.1:8080/cse-in`).
+  Anything that talks to a real hub sets `CSE_URL` explicitly.
 - **Tiles never raise:** `fetch()` returns `TileData` with failures in `error`, wrapped in a last-resort
   `except Exception` (`shelly_plug.py` `fetch()`). Constructors do no network I/O (APPS is built at import).
 - **No raw CSE text in a tile:** `web/app.js` renders `value` and `error` through `innerHTML`, so they hold only

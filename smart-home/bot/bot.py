@@ -37,7 +37,7 @@ ALLOWED_USER_IDS = {
     int(uid) for uid in os.environ.get("TELEGRAM_ALLOWED_USER_IDS", "").split(",") if uid.strip()
 }
 
-REDPANDA_BOOTSTRAP_SERVERS = os.environ.get("REDPANDA_BOOTSTRAP_SERVERS", "192.168.2.230:9092")
+REDPANDA_BOOTSTRAP_SERVERS = os.environ.get("REDPANDA_BOOTSTRAP_SERVERS", "127.0.0.1:9092")
 # Each pipeline stage that can produce a customer-facing message gets its
 # own topic; the bot listens to all of them and just needs chat_id +
 # message in the payload. trailblazer (charting_agent) only publishes for
