@@ -71,14 +71,13 @@ Finished example: [`SPEC_CHECK.example.md`](smart-home/release/SPEC_CHECK.exampl
 the agent decides.
 
 ### Exercise 3 · Slice Plug watch into a work order (10 min)
-1. Is it one change? If not, which real reason to split applies?
-2. Slice it vertically: every piece works end to end.
-3. Which pieces wait on another? Blocking, or only nicer after?
-4. Write the work order: the items, what waits, where it lands.
+1. In `smart-home/`: `/piv-slice-epic release/plug-watch-spec.md` and tell it to write the work order to
+   `release/work-order.md`, skip the tracker, and use `release/SPEC_CHECK.md` for the gaps (about 8 minutes).
+2. While it runs: is it one change? If not, which real reason to split applies?
+3. Check its slices: does every piece work end to end?
+4. Check its waits: blocking, or only nicer after?
 
-Do it by hand, in pairs, and write it to `smart-home/release/work-order.md`. Cole runs `piv-slice-epic` on screen at
-the same time (it takes about 8 minutes); then compare. Finished example:
-[`smart-home/examples/work-order.example.md`](smart-home/examples/work-order.example.md).
+Finished example: [`smart-home/examples/work-order.example.md`](smart-home/examples/work-order.example.md).
 
 ### Exercise 4 · Send it back, or only a note? (5 min, a group discussion)
 Vote on six candidate review rules for Plug watch changes: does each one send the change back, or is it only a note?
