@@ -15,9 +15,8 @@ T-Labs, shared for the workshop:
 1. **The foundation:** open your agent here and run `rules-create-global` to give it a rules file.
 2. **The spec:** run `/spec-stress-test release/plug-watch-spec.md .` here, and sort the gaps.
 3. **Factory design:** slice the release into a work order.
-4. **Confidence:** write the review rules for the release.
-5. **Human on the loop:** turn the questions only a person can answer into rulings.
-6. **Improve or extend:** what to measure, what the checks might notice, and which signal proposes the next work.
+4. **Confidence:** a group discussion on the review rules for the release.
+5. **Improve or extend:** what to measure, what the checks might notice, and which signal proposes the next work.
 
 None of them needs anything running. If you want to see the dashboard with numbers in it, run a local hub:
 

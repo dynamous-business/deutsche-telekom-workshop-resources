@@ -25,9 +25,9 @@ principles work in any pipeline.
 | 14:35 | 2 · The spec | What makes a spec good, testing it before the factory gets it, what the agent may decide. Exercise 2 |
 | 15:25 | 3 · Factory design | How a factory works under the hood: the stages, intake, splitting, waiting, work orders, the item. Exercise 3 |
 | 16:00 | Break | |
-| 16:10 | 4 · Confidence | Three checks and a verdict. Exercise 4 |
-| 16:35 | 5 · Human on the loop | Good questions from agents, and answering each one once. Exercise 5 |
-| 16:55 | 6 · Improve or extend itself | The factory improving the factory, work it finds while building, work from outside signals. Exercise 6 |
+| 16:10 | 4 · Confidence | Three checks and a verdict. Exercise 4 (a discussion) |
+| 16:30 | 5 · Human on the loop | Good questions from agents, and answering each one once |
+| 16:45 | 6 · Improve or extend itself | The factory improving the factory, work it finds while building, work from outside signals. Exercise 5 |
 | 17:40 | Recap, and questions | |
 
 ---
@@ -76,34 +76,26 @@ the agent decides.
 3. Which pieces wait on another? Blocking, or only nicer after?
 4. Write the work order: the items, what waits, where it lands.
 
-Write it to `smart-home/release/work-order.md`. `piv-slice-epic` can do a first pass: tell it to write the slices to
-that file and skip the tracker, then check its splits against the four real reasons.
+Do it by hand, in pairs, and write it to `smart-home/release/work-order.md`. Cole runs `piv-slice-epic` on screen at
+the same time (it takes about 8 minutes); then compare. Finished example:
+[`smart-home/examples/work-order.example.md`](smart-home/examples/work-order.example.md).
 
-### Exercise 4 · Write the review rules for Plug watch (10 min)
-1. List 3 things that should always send a Plug watch change back.
-2. List 3 things that are only a note, never another round.
-3. Pick one rule that must never break: can a script check it instead?
-4. Save it as the review policy the factory reads.
+### Exercise 4 · Send it back, or only a note? (5 min, a group discussion)
+Vote on six candidate review rules for Plug watch changes: does each one send the change back, or is it only a note?
+Then: which one can a script check instead of an agent? Cole writes the agreed rules into
+`smart-home/.claude/references/review-policy.md` live, starting from
+[`templates/factory/policy/review.md`](templates/factory/policy/review.md). Finished example, with the script check as a test:
+[`smart-home/examples/review-policy.example.md`](smart-home/examples/review-policy.example.md).
 
-Start from [`templates/factory/policy/review.md`](templates/factory/policy/review.md) and save it as
-`smart-home/.claude/references/review-policy.md`.
-
-### Exercise 5 · Answer Plug watch's questions once (8 min)
-1. Take the gaps you sorted as "ask a person" in Exercise 2.
-2. Write one as a question card: one sentence, options with costs, a recommendation.
-3. Answer it, then write the answer down as a ruling.
-4. Which ruling will come up in every device release? Make it a policy line.
-
-Save rulings in `smart-home/.claude/references/rulings.md`: the question, the answer, and why.
-
-### Exercise 6 · Close the loops on Plug watch (10 min)
+### Exercise 5 · Close the loops on Plug watch (10 min)
 1. Pick one likely miss in the release: patch it, or fix the system? Where would the fix live?
 2. Pick three numbers you'd watch while the release is built.
 3. Pick one signal from the plug or the bot that should propose the next work.
 4. Which autonomy step would that kind of work start on?
 
 If you have logs from your own agent runs, the `opportunity-scan` skill can do step 1 for you: point it at one run,
-or at a few weeks.
+or at a few weeks. Finished example:
+[`smart-home/examples/close-the-loops.example.md`](smart-home/examples/close-the-loops.example.md).
 
 ---
 
