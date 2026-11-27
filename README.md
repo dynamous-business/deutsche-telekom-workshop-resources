@@ -20,14 +20,15 @@ principles work in any pipeline.
 
 | Time | Part | What it covers |
 |---|---|---|
-| 14:00 | Opening | Three questions, what a factory is, the factory in one picture |
-| 14:15 | 1 · The foundation | The AI layer every agent reads, and the loop each step runs |
-| 14:30 | 2 · The spec | What makes a spec good, testing it before anyone builds, intake. Exercises 1 and 2 |
-| 15:45 | Break | |
-| 15:55 | 3 · Confidence | Track the item, not the run; three checks and a verdict. Exercise 3 |
-| 16:35 | 4 · Human on the loop | Good questions from agents, and answering each one once |
-| 16:50 | 5 · Improve or extend itself | The factory improving the factory, work it finds while building, work from outside signals. Exercise 4 |
-| 17:45 | Monday, and questions | |
+| 14:00 | Opening | Three questions, what a software factory is, one factory in one picture |
+| 14:15 | 1 · The foundation | The AI layer every agent reads, the R-PIV loop, guidance and guarantees. Exercise 1 |
+| 14:35 | 2 · The spec | What makes a spec good, testing it before the factory gets it, what the agent may decide. Exercise 2 |
+| 15:25 | 3 · Factory design | How a factory works under the hood: the stages, intake, splitting, waiting, work orders, the item. Exercise 3 |
+| 16:00 | Break | |
+| 16:10 | 4 · Confidence | Three checks and a verdict. Exercise 4 |
+| 16:35 | 5 · Human on the loop | Good questions from agents, and answering each one once. Exercise 5 |
+| 16:55 | 6 · Improve or extend itself | The factory improving the factory, work it finds while building, work from outside signals. Exercise 6 |
+| 17:40 | Recap, and questions | |
 
 ---
 
@@ -35,68 +36,74 @@ principles work in any pipeline.
 
 You need **Git**, **Python 3** (the spec lint is one standard-library script) and a coding agent: **Claude Code**
 (what the day is shown in) or **Pi**. Everything in `.claude/` works in both (see
-[One layer, two agents](#one-layer-two-agents)). Optional, only if you turn on the hooks or the code-search tool:
-[`uv`](https://docs.astral.sh/uv/) and a bash shell (Git Bash on Windows).
+[One layer, two agents](#one-layer-two-agents)).
 
 1. Clone this repo.
-2. Copy its `.claude/` folder into a project of your own, or work in this repo directly.
-3. Open your agent there and ask it to list the skills it can see. `spec-stress-test` should be one of them.
-
-For the exercises, bring a spec or PRD you're working on. If you don't have one, use
-[`samples/sample-spec.md`](samples/sample-spec.md).
+2. Open your agent in the `smart-home/` folder and ask it to list the skills it can see. `spec-stress-test` and
+   `rules-create-global` should both be there.
 
 ---
 
-## Exercises
+## Exercises: one release, all afternoon
 
-### Exercise 1 · Stress-test a spec (20 min)
-Find the gaps in a real spec before anyone builds from it.
-1. Take a spec you have, or the sample spec in the workshop repo ([`samples/sample-spec.md`](samples/sample-spec.md)).
-2. Run the `spec-stress-test` skill on it in Claude Code or Pi. In Claude Code:
-   `/spec-stress-test samples/sample-spec.md` (pass the file). No codebase? That's fine, it runs on the spec alone.
-3. Read the findings marked blocking first.
-4. Mark each one: a **choice**, or a **fact**?
+Every exercise works on the same thing: [`smart-home/`](smart-home/), part of a real smart home system (a dashboard
+of tiles that read devices through a oneM2M hub, and a Telegram bot), and its next release, **Plug watch**: today's
+energy and cost on the smart plug's tile, and a Telegram message when the plug's been left on. The brief and the
+spec are in [`smart-home/release/`](smart-home/release/). Each exercise builds on the one before. You can do each one
+yourself or follow along on Cole's screen: he does every one live.
 
-You leave with a list of gaps, sorted into choices you can decide today and facts that need an experiment.
-It takes about three minutes to run. To see what a finished run looks like, open
-[`samples/SPEC_CHECK.example.md`](samples/SPEC_CHECK.example.md) (the sample spec's own result).
+### Exercise 1 · Give the smart home repo its AI layer (10 min)
+1. Open your agent in the `smart-home/` folder.
+2. Run the `rules-create-global` skill (about 3 to 4 minutes).
+3. Read the rules file it writes, and mark one rule that should be a guarantee.
+4. Name the hook, test or check that would enforce it.
 
-### Exercise 2 · Slice it and order it (10 min)
-Turn your spec into work a factory can take in.
-1. Is it one change? If not, which real reason applies?
+Finished example: [`smart-home/examples/CLAUDE.example.md`](smart-home/examples/CLAUDE.example.md).
+
+### Exercise 2 · Stress-test the Plug watch spec (20 min)
+1. Read [`BRIEF.md`](smart-home/release/BRIEF.md), then [`plug-watch-spec.md`](smart-home/release/plug-watch-spec.md).
+2. From the repo root: `/spec-stress-test smart-home/release/plug-watch-spec.md smart-home` (about 4 minutes).
+3. Read the blocking findings first.
+4. Sort each one: **the agent decides** (a small call, written down), **find it out** (only trying the real system
+   settles it), or **ask a person** (what the owner actually wants).
+
+Finished example: [`SPEC_CHECK.example.md`](smart-home/release/SPEC_CHECK.example.md). In the report, "choice" means
+the agent decides.
+
+### Exercise 3 · Slice Plug watch into a work order (10 min)
+1. Is it one change? If not, which real reason to split applies?
 2. Slice it vertically: every piece works end to end.
-3. Which pieces wait on another? Blocking, or just nicer?
-4. Write it as a work order: the items, what waits, where it lands.
+3. Which pieces wait on another? Blocking, or only nicer after?
+4. Write the work order: the items, what waits, where it lands.
 
-Write the work order to a local markdown file (for example `work-order.md`). No tracker needed.
-`piv-slice-epic` can do a first pass if you want help. If it asks for a tracker or an architecture doc, tell it
-to skip both and just write the slices to that file, then check its splits against the real reasons to split.
+Write it to `smart-home/release/work-order.md`. `piv-slice-epic` can do a first pass: tell it to write the slices to
+that file and skip the tracker, then check its splits against the four real reasons.
 
-You leave with a short work order for your own idea, with the dependencies you'd defend in review.
-
-### Exercise 3 · Write your review rules (10 min)
-Decide what sends work back, before an agent decides it for you. Start from
-[`templates/factory/policy/review.md`](templates/factory/policy/review.md):
-1. List 3 things that should always send a change back.
+### Exercise 4 · Write the review rules for Plug watch (10 min)
+1. List 3 things that should always send a Plug watch change back.
 2. List 3 things that are only a note, never another round.
 3. Pick one rule that must never break: can a script check it instead?
-4. Save it as a review policy your agents read.
+4. Save it as the review policy the factory reads.
 
-For step 4: save it as `.claude/references/review-policy.md`, and add one line to your `CLAUDE.md` / `AGENTS.md`:
-"Reviews hold changes to `.claude/references/review-policy.md`." The review skills here (`piv-review-changes`,
-`piv-review-pr`) read the rules file and `.claude/references/` as their standard.
+Start from [`templates/factory/policy/review.md`](templates/factory/policy/review.md) and save it as
+`smart-home/.claude/references/review-policy.md`.
 
-You leave with a first review policy for your codebase, and one rule moved from prose into a check.
+### Exercise 5 · Answer Plug watch's questions once (8 min)
+1. Take the gaps you sorted as "ask a person" in Exercise 2.
+2. Write one as a question card: one sentence, options with costs, a recommendation.
+3. Answer it, then write the answer down as a ruling.
+4. Which ruling will come up in every device release? Make it a policy line.
 
-### Exercise 4 · Close your loops (10 min)
-How your pipeline gets better, and where its next work comes from.
-1. Take one miss from last week: patch, or fix the system? Where would the fix live?
-2. Pick three numbers you'd track about the pipeline itself.
-3. Pick one outside signal you'd trust to propose work.
-4. Which rung does that lane start on, and what moves it up?
+Save rulings in `smart-home/.claude/references/rulings.md`: the question, the answer, and why.
 
-You leave with one system fix, three numbers to watch, and a first lane for work from outside. If you have logs
-from your own agent runs, the `opportunity-scan` skill can do step 1 for you: point it at one run, or at a few weeks.
+### Exercise 6 · Close the loops on Plug watch (10 min)
+1. Pick one likely miss in the release: patch it, or fix the system? Where would the fix live?
+2. Pick three numbers you'd watch while the release is built.
+3. Pick one signal from the plug or the bot that should propose the next work.
+4. Which autonomy step would that kind of work start on?
+
+If you have logs from your own agent runs, the `opportunity-scan` skill can do step 1 for you: point it at one run,
+or at a few weeks.
 
 ---
 
@@ -107,7 +114,7 @@ from your own agent runs, the `opportunity-scan` skill can do step 1 for you: po
 | [`principles/`](principles/) | Everything the workshop teaches, on one page |
 | [`diagrams/`](diagrams/) | The diagrams, plus Excalidraw sources in `diagrams/source/` |
 | [`slides/`](slides/) | The deck |
-| [`samples/`](samples/) | A sample spec with deliberate gaps, for Exercise 1 |
+| [`smart-home/`](smart-home/) | The running example: the smart home system and the Plug watch release |
 | [`templates/factory/`](templates/factory/) | `MISSION.md` and policy templates: rulings, review, land, discoveries, and what a good question looks like |
 | [`.claude/`](.claude/) | The AI layer: skills (including `spec-stress-test`), subagents, references, hooks |
 
@@ -203,9 +210,9 @@ session.
 
 ---
 
-## Three things to try on Monday
+## Three things to try next week
 
-1. **Stress-test your next spec** before anyone builds from it. Sort the gaps into choices and facts.
+1. **Stress-test your next spec** before anyone builds from it, and let the agent decide the small gaps.
 2. **Write down your review rules:** what sends work back, and what's only a note.
 3. **Track one piece of work as an item,** with every decision and answer kept with it, not in a chat log.
 

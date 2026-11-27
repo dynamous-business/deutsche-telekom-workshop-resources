@@ -1,6 +1,6 @@
 # The ask: when a stage hands a decision to a person
 
-Adapted from the factory pack's ask contract (https://github.com/Wirasm/archon-software-factory/blob/main/.shared/ask.md).
+Adapted from the factory pack's ask contract (https://github.com/dynamous-community/archon-software-factory/blob/main/.shared/ask.md).
 Give it to every agent stage that can stop on a decision, including your triage dialog.
 
 ## Ask when

@@ -2,7 +2,7 @@
 
 Everything the workshop teaches, written down so you can come back to it. The principles come from a software
 factory Cole runs every day, built on [Archon](https://github.com/coleam00/Archon) with Rasmus Widing's
-[factory pack](https://github.com/Wirasm/archon-software-factory). You don't need either to use them. They work in
+[factory pack](https://github.com/dynamous-community/archon-software-factory). You don't need either to use them. They work in
 any pipeline.
 
 Each section points to its diagram in [`../diagrams/`](../diagrams/). D1 shows the whole factory, one item start to finish.
@@ -27,31 +27,35 @@ Each section points to its diagram in [`../diagrams/`](../diagrams/). D1 shows t
 
 ## 2. The spec (diagram D2)
 
-- **Everything downstream inherits the spec.** The plan, the code, the tests and the review all agree with it,
-  so none of them can catch a gap in it.
-- **Two documents, two jobs:**
+- **The spec controls everything downstream.** The plan is written from it, the tests to its acceptance lines, and
+  review holds the change to it. One unclear line becomes the same guess in all of them.
+- **Three documents, each with one job:**
   - **The PRD** is what and why: the problem, how you'd know you were wrong, and what's out of scope.
-  - **The spec** is how: the decisions, real captured requests and responses, and acceptance a test can check.
+  - **The spec** is how: the decisions, a real response pasted in for every API it calls, and acceptance a test can check.
   - **A fresh plan per task** is written just in time.
 - **Five tests for a spec:**
-  - **Reality:** real captures, not assumptions.
+  - **Reality:** real responses, not guesses.
   - **The system:** it fits what already exists.
   - **Intent:** a person owns what we want.
   - **Testable:** no guessing.
   - **Agreement:** two agents who never talk would build the same thing.
-- **Test the spec before anyone builds.**
-  - One agent writes tests from the spec alone and logs its guesses.
-  - Another plans the build with the code and lists its questions.
-  - Write down the bar ("block only on what the real system can do"), or the checker never says ready.
-- **Some gaps are choices, some are facts.** The agent decides a choice and writes it down. A fact needs an
-  experiment against the real thing.
+- **Test the spec before the factory gets it** (the `spec-stress-test` skill; the factory itself has no such stage).
+  - Agent A reads only the spec and drafts the tests, noting every guess.
+  - Agent B reads the spec and the code and plans the build, noting every question.
+  - A gap only blocks when two builders would build different things a test can tell apart. Write that rule down,
+    or the checker never says ready.
+- **Let the agent decide the small things.** Easy to change later, and nobody would care much which way it went: the
+  agent decides and writes it down. That saves you from deciding everything. What changes the product for someone
+  comes to you. A fact is neither: find it out by trying the real system.
 - **How much the system can write itself, step by step:**
-  1. A person interviews.
-  2. The agent proposes and you confirm.
-  3. The agent decides choices and runs experiments for facts.
-  4. You own only the intent.
+  1. You write it; the stress test finds the gaps (most teams start here).
+  2. The agent interviews you and writes it down.
+  3. The agent drafts it, makes the small calls, and brings you the big ones.
+  4. You give only the intent (the goal).
 
-## 3. Intake (diagram D3)
+  Move up a step once you've stopped changing its answers at the step you're on.
+
+## 3. Factory design: intake (diagram D3)
 
 - **Three questions before anything is built:**
   1. Is it worth building?
@@ -81,13 +85,13 @@ Each section points to its diagram in [`../diagrams/`](../diagrams/). D1 shows t
   - the tests;
   - a user's view (run it, try it).
 
-  Put them on a different model from the builder.
+  Run the reviewers on a different model from the builder (recommended, not forced).
 - **A verdict sorts what they find:**
   - inside the task goes back to the builder;
   - caused by the change gets fixed once, then it's a note;
-  - unrelated gets noted, and becomes new work later.
+  - beside the task gets noted, and can become new work later.
 
-  After a few rounds it asks you instead of looping.
+  Broke something that used to work? Always back. After three rounds it asks you instead of looping.
 - **A reviewer left alone approves everything.** Measure how often work actually gets sent back.
 - **Scripts check facts, agents judge.** Never ask an agent what a script can answer.
 
@@ -133,17 +137,17 @@ own.
 - Agents note what they see outside their task. They never fix it in place: the change would grow and stop being
   one item.
 - After a change lands, a manager agent reads the notes as reports, not facts: it checks them against the code,
-  merges duplicates, and folds what's already open. Real bugs first, a few per change.
+  merges duplicates, and folds what's already open. It files only what's worth doing, with no quota.
 - What it files is a real issue: outcome, problem, why it matters, what must hold, how it's accepted.
 
 **3. Extend: work from outside signals (D7, not built yet).** Metrics, feedback and chat lead an agent to propose a
 work order. You approve it, then it runs. The order is the boundary. After it lands, watch the same signal: if it
 didn't move, the work comes back as a new item.
 
-**Autonomy is earned one lane at a time:**
+**Autonomy is earned one kind of work at a time:**
 1. Suggest only.
 2. Build what you pick.
-3. Ship in one lane.
+3. Ship one kind of work alone, where checking is cheap.
 4. Decide inside your limits.
 
-Climb when its picks keep matching yours.
+Move up when its picks keep matching yours. Today everything starts because someone ordered it (step 2).

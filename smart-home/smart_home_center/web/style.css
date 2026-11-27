@@ -1,0 +1,100 @@
+/* Deutsche Telekom "Group Technology" look: grey background, white text,
+   magenta accent, TeleNeo Office (falls back to Hanken Grotesk on the web). */
+
+:root {
+  --gt-magenta: #e20074;
+  --gt-bg: #3a3a3a;
+  --gt-tile-bg: #474747;
+  --gt-tile-border: #5a5a5a;
+  --gt-text-secondary: #c9c9c9;
+  --gt-error: #ff6b6b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--gt-bg);
+  color: #fff;
+  font-family: "TeleNeo Office", "Hanken Grotesk", Arial, Helvetica, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 3rem;
+}
+
+header h1 {
+  margin: 0 0 1.5rem 0;
+  font-family: "TeleNeo Office ExtraBold", "Hanken Grotesk", Arial, sans-serif;
+  font-weight: 800;
+  font-size: 2rem;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+main {
+  flex: 1;
+}
+
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.tile {
+  background: var(--gt-tile-bg);
+  border: 1px solid var(--gt-tile-border);
+  border-top: 3px solid var(--gt-magenta);
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.tile-title {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--gt-text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.tile-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.tile.tile-error {
+  border-top-color: var(--gt-error);
+}
+
+.tile.tile-error .tile-value {
+  color: var(--gt-error);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+footer {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+footer img {
+  height: 28px;
+}
+
+.footer-text {
+  font-size: 0.85rem;
+  color: var(--gt-text-secondary);
+}
