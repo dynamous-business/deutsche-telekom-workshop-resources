@@ -62,7 +62,8 @@ Each section points to its diagram in [`../diagrams/`](../diagrams/). D1 shows t
   building, what sends a change back, what may land without asking). One file per stage, and yours wins over the
   factory's default. Want the factory to behave differently? Change a policy line, not the factory.
 - **Policy is the dial.** A question you keep answering becomes a policy line; an overrule you keep making means one
-  is missing; a land policy that matches your calls in shadow is how a factory earns the right to merge alone.
+  is missing; a land policy whose calls keep matching yours is how a factory earns the right to merge alone (the land gate
+  records what the policy would do and still asks you, until you switch it on).
   Templates: [`../templates/factory/policy/`](../templates/factory/policy/).
 
 - **Three questions before anything is built:**
