@@ -46,7 +46,7 @@ You need **Git**, **Python 3** (the spec lint is one standard-library script) an
 
 ## Exercises: one release, all afternoon
 
-Every exercise works on the same thing: [`smart-home/`](smart-home/), part of a real smart home system (a dashboard
+Every exercise works on the same thing, and runs from the same folder, `smart-home/`: [`smart-home/`](smart-home/), part of a real smart home system (a dashboard
 of tiles that read devices through a oneM2M hub, and a Telegram bot), and its next release, **Plug watch**: today's
 energy and cost on the smart plug's tile, and a Telegram message when the plug's been left on. The brief and the
 spec are in [`smart-home/release/`](smart-home/release/). Each exercise builds on the one before. You can do each one
@@ -62,7 +62,7 @@ Finished example: [`smart-home/examples/CLAUDE.example.md`](smart-home/examples/
 
 ### Exercise 2 · Stress-test the Plug watch spec (20 min)
 1. Read [`BRIEF.md`](smart-home/release/BRIEF.md), then [`plug-watch-spec.md`](smart-home/release/plug-watch-spec.md).
-2. From the repo root: `/spec-stress-test smart-home/release/plug-watch-spec.md smart-home` (about 4 minutes).
+2. In the same `smart-home/` folder: `/spec-stress-test release/plug-watch-spec.md .` (about 4 minutes).
 3. Read the blocking findings first.
 4. Sort each one: **the agent decides** (a small call, written down), **find it out** (only trying the real system
    settles it), or **ask a person** (what the owner actually wants).

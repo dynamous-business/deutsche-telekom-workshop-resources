@@ -5,7 +5,7 @@ T-Labs, shared for the workshop:
 
 | Folder | What it is |
 |---|---|
-| `smart_home_center/` | A FastAPI dashboard of tiles. Each tile reads a device through a oneM2M hub (an ACME CSE). There are two tiles: the hub's clock, and a smart plug (power, lifetime energy, on/off). The plug tile was built by a software factory from a spec. |
+| `smart_home_center/` | A FastAPI dashboard of tiles. Each tile reads a device through a oneM2M hub (an ACME CSE). There are two tiles: the hub's clock, and a smart plug (power, lifetime energy, on/off). An agent built the plug tile from a spec, with the R-PIV loop. |
 | `bot/bot.py` | The Telegram bot's message loop. It sends a message to the chat named inside each pipeline message. |
 | `tools/seed_shelly.sh` | Writes plug readings into a local hub, as if the plug had reported them. |
 | `release/` | The next release, **Plug watch**: the brief and the spec the exercises use. |
@@ -13,7 +13,7 @@ T-Labs, shared for the workshop:
 ## The exercises, all on this folder
 
 1. **The foundation:** open your agent here and run `rules-create-global` to give it a rules file.
-2. **The spec:** run `spec-stress-test` on `release/plug-watch-spec.md` against this code, and sort the gaps.
+2. **The spec:** run `/spec-stress-test release/plug-watch-spec.md .` here, and sort the gaps.
 3. **Factory design:** slice the release into a work order.
 4. **Confidence:** write the review rules for the release.
 5. **Human on the loop:** turn the questions only a person can answer into rulings.

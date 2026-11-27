@@ -14,8 +14,7 @@ lifetime energy counter. Neither answers what people ask about a plug: what did 
 and did I leave it on? Today you find out a heater was left on when you get home, or when the bill comes.
 
 **Evidence.** The plug tile shows a lifetime total that only grows (`89.329kWh` in the tile's own README example),
-so "today" is not on screen anywhere. The bot can't answer smart home questions yet: its README lists device skills
-as not built. The complaint about things left on is invented for this exercise.
+so "today" is not on screen anywhere. The bot can't answer smart home questions yet. The complaint about things left on is invented for this exercise.
 
 **Hypothesis.** If the dashboard shows today's energy and cost, and the bot sends a message when the plug is left
 on, people will switch things off sooner, and the hours per day the plug spends above standby will go down.
