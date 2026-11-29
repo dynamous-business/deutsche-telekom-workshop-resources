@@ -1,91 +1,113 @@
-# SPEC_CHECK: Plug watch
+# Spec check: Plug watch
 
-**Verdict:** NOT READY
-**Blocking findings:** 14 (6 choices, 1 fact, 2 for a person, 5 contradictions) · **Defaults recorded:** 12
-**Checked:** 2026-11-27 · **Spec:** `smart-home/release/plug-watch-spec.md` · **Code:** `smart-home/` (`smart_home_center/`, `bot/`, `tools/`)
+**NOT READY** · 13 blocking · 12 defaults recorded
+Spec: `release/plug-watch-spec.md` · Code: `smart-home/` (`smart_home_center/`, `bot/`, `tools/`) · 2026-11-29
 
-No project spec validator exists, so only the bundled lint ran. No rules file (CLAUDE.md / AGENTS.md) exists in `smart-home/` or its parents.
-Code references below were spot-checked by hand after the probes reported.
+## Blocking: settle these before anyone builds
 
-## Blocking findings
+1. **The "Done when" energy and cost numbers treat the Wh counter as kWh.**
+   One build divides by 1000 like the existing tile and shows `0.08 kWh`, the other matches the test and shows `83.54 kWh`.
+   Recommend: keep Wh (the code and the spec's own tile example use it) and rewrite the FR-1/FR-2 examples, e.g. `89329.211` to `90169.211` gives `0.84 kWh`. *Fix the spec*
 
-| # | Spec § | Finding | Found by | Choice or fact? | Resolve with |
-|---|---|---|---|---|---|
-| 1 | Done when FR-1, FR-2 | The energy counter is in **Wh**: the code divides `con` by 1000 (`apps/shelly_plug.py`, `apps/README.md`: `89329.211` -> `89.329kWh`), and the PRD quotes `89.329kWh`. So 89412.75 - 89329.211 = 83.539 Wh = **0.08 kWh / about €0.03**, not `83.54 kWh` / `€25.06`. One builder follows the code, the other the acceptance line, and a hidden test fails one of them. | both | contradiction | Fix the Done-when numbers. Pick readings with a delta big enough to show 2 decimals (for example +835.39 Wh = `0.84 kWh`) |
-| 2 | Behaviour vs Done when FR-2 | Cost format is given two ways: `0.25 EUR` in the tile example, `€25.06` in Done when. The Today segment also differs: `Today: 0.84 kWh, ...` in the example, a bare `83.54 kWh` in Done when. | both | contradiction | Fix the spec: one exact string for the Today segment |
-| 3 | D5, FR-2 | The price per kWh is never stated. 0.30 €/kWh can only be back-solved from the wrong example in #1. Where it is configured (env var, config file, constant) is not named either, so hidden tests cannot set it. | both | for a person (the value) + choice (where it lives) | Ask the household for the price. Decide the config key (recommend an env var, for example `ELECTRICITY_PRICE_EUR_PER_KWH`) and what shows when it is unset |
-| 4 | Left on | "Above standby" has no number. The only bounds are 1.4 W (never alerts) and 60 W (alerts). Any threshold from 1.5 W to 59 W passes the Done-when tests and gives different behaviour at, say, 5 W. Strict vs inclusive at the threshold is also open. | both | choice | Decide a wattage and `>` vs `>=` (informed by the standby fact in Next steps) |
-| 5 | FR-3, FR-4, Out of scope | FR-4 has no way onto the tile. plug-watch decides left-on (FR-3), the dashboard polls only the CSE through `/api/tiles` (`server.py`), and the PRD forbids new CSE writes. `TileData` has only `title`, `value` and `error` (`apps/base.py:15-19`), and `web/app.js:13-16` renders only `error ?? value`, so a "second line" also has nowhere to go. | both | contradiction | Fix the spec. Pick the channel (plug-watch HTTP endpoint, a shared file, the tile recomputing left-on itself, or allowing a CSE container) and name the new tile field |
-| 6 | D1, Left on | The time zone is not named for "midnight" or for the `14:05` in the alert and tile text. | both | choice | Decide it (recommend the household's local time zone, named explicitly) |
-| 7 | D1 vs D2 | D1 says "today means since midnight", while D2 uses the first reading the dashboard sees. These differ whenever the dashboard was not polling at midnight, or the server restarted during the day (the baseline is in memory). | both | contradiction | Fix the spec. Either accept "since first seen" and say what happens on restart, or require a reading at or after midnight from the CSE (the energy container keeps 10 instances for 24 h, `seed_shelly.sh:27`) |
-| 8 | D4 | No Telegram chat is named. The bot drops any pipeline record without `chat_id` (`bot/bot.py:155-158`). | both | for a person | Ask which chat or chats receive household alerts, and record the config key |
-| 9 | D4 | "Delivers it like any other pipeline message" is false today. `pipeline.smart_home.alert` is not in `PIPELINE_RESPONSE_TOPICS` (`bot/bot.py:72-79`), so the bot must change. The payload shape is not captured (lint), though the consumer requires `{"chat_id", "message"}`. | both | contradiction | Fix the spec. Say the bot subscribes to the new topic and paste the exact payload |
-| 10 | Left on | What the alert text says and when the period starts are both open. The example says `(2 h 10 min)`, but a once-a-minute check fires at about 2 h 1 min. The start time could be the first above-standby poll, that reading's `ct`, or the last standby poll. | both | choice | Decide it: the start source and whether the duration is measured at send time. Make the example match the Done-when scenario |
-| 11 | Left on, FR-5 | It is not said what ends a period. Options include a single dip below standby or N consecutive readings (debounce). It is also not said what a 404 or stale `/la` reading does mid-period: keep the timer, reset it, or pause it. | both | choice | Decide it and write it into the spec |
-| 12 | FR-6, Out of scope | "Exactly one message per period" across a plug-watch restart is undecided. In-memory state re-alerts after a restart, and the PRD forbids persisting it to the CSE. | both | choice | Decide whether a duplicate after a restart is acceptable or how state persists locally |
-| 13 | FR-7 | "The placeholder" is not spelled out for the Today segment. The code's placeholder is U+2014, but the layout is open: `Today: <ph>` vs `Today: <ph> kWh, <ph> EUR`. The case where the AE is missing is also open: 3 or 4 placeholders (`shelly_plug.py:80`). | both | choice | Write the exact strings for both cases |
-| 14 | D3, What this builds on | Nobody has observed how often the live IPE writes power. The seed's power container expires instances after 3600 s (`seed_shelly.sh:27`). If the IPE writes only on change, a steady 60 W load makes `power/la` return 404 before the 2 h mark, and #11 decides whether the alert ever fires. The capture is from a stand-in CSE only. | builder | fact | Experiment: watch `power/la` on the live CSE under a steady load for more than 1 h and record the write interval and `mia` |
+2. **The electricity price is never given.**
+   One build hardcodes the 0.30 EUR/kWh implied by `€25.06 / 83.54`, the other reads a setting with some other default.
+   Recommend: the household states the price; the spec names it as an env var (`ELECTRICITY_PRICE_EUR_PER_KWH`) with that value. *Ask*
 
-## Defaults a builder would choose
+3. **Nothing says how the tile learns that plug-watch has flagged the plug as left on.**
+   One build adds an HTTP status endpoint on plug-watch, another re-runs the detection in the tile, so FR-4/FR-5 tests need different setups.
+   Recommend: plug-watch serves `GET /status` (`{"left_on": bool, "since": "HH:MM"}`), the tile reads it; add a Done-when line for FR-5. *Decide*
 
-Every default is a choice the builder made for you. Keep it or change it, but write it down.
+4. **The bot will not deliver the alert as the spec claims, and no chat is named.**
+   One build changes `bot.py` and sends `{"chat_id", "message"}`, the other publishes plain text the bot drops as malformed.
+   Recommend: the spec lists the `bot.py` topic change and that payload; the owner supplies the chat ID as config. *Ask*
 
-| # | Spec § | Default | A test can tell? |
-|---|---|---|---|
-| 1 | FR-1, FR-2 | Rounding: half-up vs half-even, and cost from unrounded vs 2-decimal kWh | yes, at edge values only |
-| 2 | FR-1 | Zero-padding: `1.50` vs `1.5` (FR-1 says two decimals, so most builders pad) | yes |
-| 3 | D2 | A negative delta (counter reset) shows `0.00`, the placeholder, or resets the baseline | yes |
-| 4 | D1 | Clock injection: `clock=` constructor argument vs monkeypatching `datetime` (hidden tests must control "today") | yes |
-| 5 | D1, D2 | Day boundary: wall clock at fetch time vs the reading's `ct` | yes |
-| 6 | Left on | The left-on check uses power only vs also requiring state `true` | yes |
-| 7 | FR-4 | The tile line appears only after more than 2 h, not as soon as power exceeds standby | yes (most readers agree) |
-| 8 | FR-6 | A new period after a clear alerts again (implied by "each left-on period") | yes (most readers agree) |
-| 9 | FR-4 | A period that crosses midnight shows `HH:MM` with no date | yes |
-| 10 | D3 | `services/plug-watch/` has a hyphen and cannot be imported as a Python package; the codebase uses snake_case modules run with `python -m` | no |
-| 11 | D3 | plug-watch uses aiokafka with `REDPANDA_BOOTSTRAP_SERVERS` like `bot.py`, and its dependencies go in `smart_home_center/requirements.txt` | no |
-| 12 | What this builds on | plug-watch's CSE originator copies the tile (`C` lookup, then cached `aei`). The top-level README says `CAdmin` | no on the seed, possibly yes live |
+5. **"Since midnight" (D1) and "first reading the dashboard sees" (D2) disagree.**
+   The tile only reads while a browser is open, so one build counts from the first page view and the other from midnight.
+   Recommend: plug-watch, which always runs, records the first energy reading after local midnight and serves it with `/status`. *Fix the spec*
 
-## Lint
+6. **The standby threshold is never defined.**
+   The spec only says 1.4 W never alerts and 60 W does, so one build uses 2 W and another 10 W, and a 5 W load alerts in only one.
+   Recommend: 5 W, strictly above counts as on, as a named setting. *Decide*
+
+7. **Nothing was captured from the live plug, live CSE or Kafka.**
+   Builders guess the power `con` format, the alert payload, and the originator to use against the live CSE (the seed script found `C` gets 403).
+   Recommend: capture `GET /cse-in/CShelly/power/la` and the energy reading on the live CSE, plus one published alert, verbatim in the spec. *Find out*
+
+8. **The time zone for midnight, "14:05" and `ct` is never fixed.**
+   ACME `ct` looks like UTC, so one build shows "Left on since 14:05" and the other shows UTC 13:05, and the day rolls over at different times.
+   Recommend: check whether the live `ct` is UTC, then convert everything to the household's local zone, set as config. *Find out*
+
+9. **Cost has two formats: `€25.06` in Done-when and `0.25 EUR` in the tile example.**
+   Two builds render different strings, and an exact-match test fails one of them.
+   Recommend: `0.25 EUR`, matching the tile line style, and fix the Done-when line. *Fix the spec*
+
+10. **What starts and ends a left-on period is unstated.**
+   One build lets a single low reading or a failed read (404) reset the period, the other ignores it, so the number of messages differs.
+   Recommend: alert when power has been strictly above standby for more than 120 min of polls; one standby reading ends the period; failed reads change nothing. *Decide*
+
+11. **The alert text "(2 h 10 min)" does not match an alert sent right after 2 hours.**
+   One build writes the elapsed time when it sends ("2 h 1 min"), the other always writes the threshold.
+   Recommend: elapsed time at send, format `H h M min`, start as 24-hour `HH:MM` local. *Decide*
+
+12. **Whether plug-watch alerts again after a restart is unstated.**
+   An in-memory build sends a second message for the same period after a restart, which breaks FR-6 in a restart test.
+   Recommend: accept a repeat after restart, and say so in the spec (nothing may be written to the CSE). *Decide*
+
+13. **The FR-7 placeholder layout for the Today segment is unstated.**
+   One build shows `Today: —`, the other `Today: — kWh, — EUR`.
+   Recommend: `Today: —`, using the tile's existing placeholder. *Decide*
+
+## Defaults a builder would pick
+
+Each is a choice made for you. Keep it or change it, but write it down. One line each.
+
+- Rounding: half-up to 2 decimals, not Python's banker's rounding (a test can tell: yes)
+- Cost computed from unrounded energy, then rounded (a test can tell: yes, on edge values)
+- Counter going down (plug reset): take the new reading as the baseline (a test can tell: yes)
+- A pre-midnight reading as the first one seen today: accept it as the baseline or wait for a fresh one (a test can tell: yes)
+- Second tile line as a new optional `TileData.detail` field, not a newline in `value` (a test can tell: yes)
+- Tile in an error state: omit the Today segment (a test can tell: yes)
+- Stale power readings (old `ct`): used as current (a test can tell: yes)
+- `Left on since HH:MM` with no date, even across midnight (a test can tell: yes)
+- `services/plug-watch/` holds a `plug_watch` module started as `python main.py`, since a hyphenated path can't be imported (a test can tell: yes)
+- Poll every 60 s with a drifting sleep (a test can tell: no)
+- Kafka producer copies the bot's setup (aiokafka, `REDPANDA_BOOTSTRAP_SERVERS`, JSON), new requirements file for plug-watch (a test can tell: no)
+- plug-watch uses its own `CseClient` and plug ID lookup (a test can tell: no)
+
+## Details
+
+### Evidence for each blocking finding
+
+1. Done when FR-1/FR-2 vs `smart_home_center/apps/shelly_plug.py:37-39` and `apps/README.md:28,39` (energy stored in Wh, shown /1000). 89412.75 - 89329.211 = 83.539 Wh = 0.08 kWh. The spec's tile example `89.329kWh | ... Today: 0.84 kWh` uses Wh. Found by: both.
+2. D5 names no value. Probe A had to back-calculate 0.30. Probe B: question 2. Found by: both.
+3. FR-4/FR-5 with D3. `TileData` has only title, value, error (`apps/base.py:15-19`); the page renders one value line (`web/app.js:13-16`); "Nothing new is written to the CSE" rules out the CSE as the channel. The local power container keeps 10 readings for 1 h (`tools/seed_shelly.sh:27`), so the tile can't rebuild a 2 h history. Lint: FR-5 is in no Done-when line. Found by: both.
+4. D4 vs `bot/bot.py:72-79` (fixed topic list, `pipeline.smart_home.alert` missing) and `bot/bot.py:155-159` (drops messages without `chat_id` and `message`). `auto_offset_reset="latest"` (`bot.py:145`) loses alerts sent while the bot is down. Found by: both (A guessed the subscription and payload schema).
+5. D1 vs D2. The tile fetches only while a browser polls (`web/app.js:21-22`). The in-memory baseline is also lost on restart. Found by: both.
+6. §Left on "above standby", Done when "1.4 W never alerts". Found by: both.
+7. Lint: `GET /cse-in/CShelly/power/la` and `pipeline.smart_home.alert` have no capture. The spec says both captures come from a stand-in CSE. Originator: `shelly_plug.py:17,76,90`, `cse_client.py:27`, `seed_shelly.sh:17-18`. Probe B: questions 6-9. Found by: both (A guessed the power format and payload).
+8. D1, the "14:05" text, and `ct` `20261127T194133`. Nothing in the code sets a time zone. Found by: both.
+9. Done when FR-2 vs §Behaviour tile example. Found by: both.
+10. §Left on "stays above standby for more than 2 hours". Probe A T3.2, T3.5, T3.9; probe B defaults 11-14. Found by: both.
+11. §Left on message example. Probe A T3.1; probe B conflict 9. Found by: both.
+12. FR-6. Probe A T3.8; probe B default 18. Found by: both.
+13. FR-7 "the placeholder". The code's placeholder is `—` (`shelly_plug.py:18`). Found by: both.
+
+### Other findings (not blocking)
+
+- **Out of scope:** the PRD's "How we'd know we were wrong" counts hours above standby per day from CSE power readings. The local power container keeps 10 readings for 1 h, and nothing new may be written to the CSE, so nothing can measure it. Decide where that count comes from (plug-watch could log it locally) or cut the measure. Found by: probe B (A marked the hypothesis untestable).
+- Power and energy have different expiry in the seed (3600 s vs 86400 s, `seed_shelly.sh:27`), so a 404 is more likely for power than "same shape as energy" suggests. Covered by findings 7 and 10.
+
+### Lint
 
 ```
-uncovered_fr    spec              FR-5 is not named in any definition-of-done or acceptance section
-missing_capture spec § Left on    2 external call(s) with no verbatim response or payload capture in this section:
-                                  GET /cse-in/CShelly/power/la, pipeline.smart_home.alert
+uncovered_fr     spec            FR-5 is not named in any definition-of-done or acceptance section
+missing_capture  spec § Left on  2 external call(s) with no verbatim response or payload capture in this section:
+                                 GET /cse-in/CShelly/power/la, pipeline.smart_home.alert
 ```
 
-No placeholders found. No missing sections (goal, done-when, non-goals present). Both lint findings stand.
-"Same shape as energy" for `power/la` is not a capture, and the alert payload is never shown.
+The project has no spec validator of its own.
 
-## Next steps, for your backlog
+### Probes
 
-- **Choices to decide** (write each decision into the spec):
-  - Standby threshold in W, and strict vs inclusive (#4).
-  - Time zone for midnight and for displayed times (#6).
-  - What the alert text says and where the period start comes from (#10).
-  - What ends a period, and how missing or stale readings count (#11).
-  - Dedup across a plug-watch restart (#12).
-  - Exact placeholder strings for FR-7 (#13).
-  - Config key for the price (#3).
-- **Facts to find out** (one experiment each):
-  - Live `power/la` write interval and expiry under a steady load (#14).
-  - What this plug actually draws in standby, measured on the real device. This informs #4.
-  - Whether the CSE's `ct` is UTC or local. It carries no offset (`20261127T194133,099340`).
-  - Whether `aenergy.total` resets on a reboot or power loss.
-  - How long the live CSE keeps power readings. The PRD's "hours above standby per day" metric needs a full day, and the seed keeps 1 h.
-- **Questions for a person:**
-  - The electricity price in €/kWh. Recommend one fixed number in config, per the PRD's single-tariff scope (#3).
-  - Which Telegram chat gets alerts. Recommend the household group chat id in config (#8).
-- **Spec fixes and cuts:**
-  - Correct the FR-1/FR-2 example numbers to Wh (#1).
-  - Make the currency and Today format one string (#2).
-  - Name the plug-watch-to-tile channel and the new `TileData` field (#5).
-  - Reconcile D1 with D2 (#7).
-  - Say the bot subscribes to the new topic, and capture the payload (#9).
-  - Add a Done-when line for FR-5.
-  - Drop or correct the PRD's citation of a bot README, since `bot/README.md` does not exist.
-  - No scope cuts needed.
-
-## Probes
-
-- Probe A (test writer, spec only): 44 guesses, 3 untestable (the hypothesis metric, FR-4 when the dashboard opens mid-period, FR-3 alone), 3 contradictions (units, currency format, D1 vs D2)
-- Probe B (builder, spec + code): 11 questions (6 fact, 5 choice), 23 defaults, 11 conflicts, 0 scope
+- Probe A (test writer, spec only): 37 open values, 2 untestable (the hypothesis; the 2 h 1 min case with no injectable clock), 3 contradictions (energy unit, cost format, D1 vs D2)
+- Probe B (builder, spec + code): 12 questions, 23 defaults (20 a test can tell apart), 11 conflicts, 3 out of scope

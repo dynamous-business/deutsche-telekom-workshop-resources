@@ -96,14 +96,14 @@ contradiction from probe B. Then:
 
   | Finding | Kind | Resolve with |
   |---|---|---|
-  | Two or more reasonable options, and nobody picked one (a threshold, a format, a retry policy, a time zone) | **choice** | Decide it. The agent can pick; write the decision into the spec (or a policy line if it will come up again) |
-  | Something about the real system that nobody has observed (what a call returns, a unit, where a value comes from, how fresh data is) | **fact** | An experiment: call it, look it up, capture the result verbatim in the spec |
-  | Only a person can answer it (a credential, consent, an irreversible choice, what users actually want) | **for a person** | A question, with the options and a recommendation |
-  | The spec contradicts itself or the code | **contradiction** | Fix the spec |
+  | Two or more reasonable options, and nobody picked one (a threshold, a format, a retry policy, a time zone) | **Decide** | Recommend one option. The agent can pick; write the decision into the spec (or a policy line if it will come up again) |
+  | Something about the real system that nobody has observed (what a call returns, a unit, where a value comes from, how fresh data is) | **Find out** | An experiment: call it, look it up, capture the result verbatim in the spec |
+  | Only a person can answer it (a credential, consent, an irreversible choice, what users actually want) | **Ask** | A question, with the options and a recommendation |
+  | The spec contradicts itself or the code | **Fix the spec** | Say which side to keep |
   | The spec asks for more than its goal | **out of scope** | Cut it |
 
-  A choice can be made today, at a desk. A fact cannot: reasoning about it harder only
-  produces a confident guess.
+  A choice can be made right away. A fact cannot: reasoning about it harder only produces a
+  confident guess, so it needs an experiment.
 
 - **Grade severity honestly:**
   - `blocks`: two reasonable builders would produce different behavior, and a hidden test
@@ -121,9 +121,22 @@ contradiction from probe B. Then:
 - **NOT READY** otherwise.
 
 Write `SPEC_CHECK.md` next to the spec, using
-[references/report-template.md](references/report-template.md). Then tell the user, in two
-lines: the verdict, the count of `blocks` findings (how many are choices and how many are
-facts), and the path. Do not paste the report.
+[references/report-template.md](references/report-template.md). Follow its shape exactly:
+people read the blocking list first, so every entry is three short lines (the gap in bold,
+what two builders would do differently, your recommendation and how it gets settled), most
+important first, with all evidence moved to Details. Every finding carries a recommendation,
+including the ones only a person can answer. Merge findings that share one fix.
+
+Then tell the user, in plain text with no table:
+
+```
+NOT READY: 7 blocking findings (3 Decide, 2 Find out, 1 Ask, 1 Fix the spec)
+
+1. <line 1 of each blocking finding, without the bold>
+2. ...
+
+Full report: <path to SPEC_CHECK.md>
+```
 
 ## What "good" means, in one table
 

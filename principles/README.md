@@ -90,11 +90,11 @@ Each section points to its diagram in [`../diagrams/`](../diagrams/). D1 shows t
   - A send-back reaches the same builder.
   - An answer picks up where it was.
 - **Three checks, each looking for something else:**
-  - code review;
-  - the tests;
-  - a user's view (run it, try it).
+  - code review: does it do what the item asked, and is the code clean and secure?
+  - the tests: do they pass, and would they fail if the code were wrong?
+  - a user's view: test it the way a user would, through the real user journeys.
 
-  Run the reviewers on a different model from the builder (recommended, not forced).
+  Each check is its own fresh session, separate from the builder. A different model is optional.
 - **A verdict sorts what they find:**
   - inside the task goes back to the builder;
   - caused by the change gets fixed once, then it's a note;
@@ -149,9 +149,9 @@ own.
   merges duplicates, and folds what's already open. It files only what's worth doing, with no quota.
 - What it files is a real issue: outcome, problem, why it matters, what must hold, how it's accepted.
 
-**3. Extend: work from outside signals (D7, not built yet).** Metrics, feedback and chat lead an agent to propose a
-work order. You approve it, then it runs. The order is the boundary. After it lands, watch the same signal: if it
-didn't move, the work comes back as a new item.
+**3. Extend: work from production (D7, custom to each system).** Device data, what users tell a support bot, and
+support requests lead an agent to propose a work order. You approve it, then it runs. The work order is the
+boundary. After it lands, check the same data: if the problem didn't go away, the work comes back as a new item.
 
 **Autonomy is earned one kind of work at a time:**
 1. Suggest only.

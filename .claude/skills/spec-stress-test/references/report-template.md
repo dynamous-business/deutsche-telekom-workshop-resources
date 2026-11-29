@@ -1,36 +1,45 @@
-# SPEC_CHECK: <feature name>
+# Spec check: <feature name>
 
-**Verdict:** READY | NOT READY
-**Blocking findings:** <n> (<n> choices, <n> facts, <n> for a person) · **Defaults recorded:** <n>
-**Checked:** <date> · **Spec:** <path> · **Code:** <path, or "no code: planned against the spec alone">
+**<READY | NOT READY>** · <n> blocking · <n> defaults recorded
+Spec: `<path>` · Code: `<path, or "none: planned against the spec alone">` · <date>
 
-## Blocking findings
+## Blocking: settle these before anyone builds
 
-| # | Spec § | Finding | Found by | Choice or fact? | Resolve with |
-|---|---|---|---|---|---|
-| 1 | Reports | Whether a "week" starts on Monday or Sunday is never fixed; a hidden test on a Sunday fails one of the two builds. | both | choice | Decide it and write it into the spec |
-| 2 | Export API | What the export call returns on a timeout is never shown; one builder retries, the other reports an error. | builder | fact | Experiment: trigger a timeout, paste the response into the spec |
+<!-- One entry per finding, most important first. Exactly this shape, three lines, no tables.
+Line 1: the gap, bold, one sentence of at most 20 words, readable by someone who has not read the code.
+Line 2: what two builders would do differently because of it, one sentence.
+Line 3: your recommendation, then how it gets settled, one of:
+  Decide: two or more reasonable options, nobody picked one
+  Find out: something about the real system nobody has observed; settle it by trying it
+  Ask: only a person can answer it (a value, consent, what users want)
+  Fix the spec: the spec contradicts itself or the code
+Merge findings that share one fix into one entry. Code references and evidence go in Details, not here. -->
 
-## Defaults a builder would choose
+1. **The week's start day is never fixed.**
+   One build starts weeks on Monday, the other on Sunday, so a test run on a Sunday fails one of them.
+   Recommend: Monday, the company's calendar uses it. *Decide*
 
-Every default is a choice the builder made for you. Keep it or change it, but write it down.
+2. **What the export returns when it times out is unknown.**
+   One build retries, the other shows an error.
+   Recommend: trigger a timeout and paste the real response into the spec. *Find out*
 
-| # | Spec § | Default | A test can tell? |
-|---|---|---|---|
+## Defaults a builder would pick
 
-## Lint
+Each is a choice made for you. Keep it or change it, but write it down. One line each.
 
-<the deterministic lint output, as it came out: placeholders, uncovered FRs, external calls
-without a capture, missing sections; plus the project's own validator result if it has one>
+- <the default> (<a test can tell: yes / no>)
 
-## Next steps, for your backlog
+## Details
 
-- **Choices to decide** (write each decision into the spec): <one line each>
-- **Facts to find out** (one experiment each, phrased so a short probe answers it): <one line each>
-- **Questions for a person** (only what a person alone can answer, with a recommendation): <one line each>
-- **Spec fixes** (contradictions) and **cuts** (out of scope): <one line each>
+### Evidence for each blocking finding
 
-## Probes
+1. <spec section, code references (file:line), and what each probe saw>
 
-- Probe A (test writer, spec only): <n> guesses, <n> untestable, <n> contradictions
-- Probe B (builder, spec + code, or spec alone): <n> questions, <n> defaults, <n> conflicts, <n> scope
+### Lint
+
+<the deterministic lint output as it came out, plus the project's own validator if it has one>
+
+### Probes
+
+- Probe A (test writer, spec only): <n> open values, <n> untestable, <n> contradictions
+- Probe B (builder, spec + code, or spec alone): <n> questions, <n> defaults, <n> conflicts, <n> out of scope

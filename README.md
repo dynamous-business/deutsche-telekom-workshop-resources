@@ -26,8 +26,8 @@ principles work in any pipeline.
 | 15:25 | 3 · Factory design | How a factory works under the hood: the stages, intake, splitting, waiting, work orders, the item. Exercise 3 |
 | 16:00 | Break | |
 | 16:10 | 4 · Confidence | Three checks and a verdict. Exercise 4 (a discussion) |
-| 16:30 | 5 · Human on the loop | Good questions from agents, and answering each one once |
-| 16:45 | 6 · Improve or extend itself | The factory improving the factory, work it finds while building, work from outside signals. Exercise 5 |
+| 16:30 | 5 · Human on the loop | Good questions from agents, answering each one once, and letting the agent bring you only the big calls. Exercise 5 |
+| 16:55 | 6 · Improve or extend itself | The factory improving itself, work it finds while building, and work that comes from production |
 | 17:40 | Recap, and questions | |
 
 ---
@@ -39,8 +39,9 @@ You need **Git**, **Python 3** (the spec lint is one standard-library script) an
 [One layer, two agents](#one-layer-two-agents)).
 
 1. Clone this repo.
-2. Open your agent in the `smart-home/` folder and ask it to list the skills it can see. `spec-stress-test` and
-   `rules-create-global` should both be there.
+2. Open your agent in the `smart-home/` folder and ask it to list the skills it can see. `rules-create-global`,
+   `hooks-create`, `spec-stress-test`, `piv-slice-epic`, and `settle-or-ask` should all be there.
+3. The hook Exercise 1 writes usually runs with [uv](https://docs.astral.sh/uv/). Install it, or ask the skill for plain `python`.
 
 ---
 
@@ -54,47 +55,48 @@ yourself or follow along on Cole's screen: he does every one live.
 
 ### Exercise 1 · Give the smart home repo its AI layer (10 min)
 1. Open your agent in the `smart-home/` folder.
-2. Run the `rules-create-global` skill (about 3 to 4 minutes).
-3. Read the rules file it writes, and mark one rule that should be a guarantee.
-4. Name the hook, test or check that would enforce it.
+2. Run `/rules-create-global` (about 3 to 4 minutes), then read the rules file it writes.
+3. Find a rule that should be a guarantee, or think of one yourself.
+4. Run `/hooks-create <your rule>` to turn it into a hook the agent can't skip (about 3 minutes).
 
-Finished example: [`smart-home/examples/CLAUDE.example.md`](smart-home/examples/CLAUDE.example.md).
+Finished examples: [`smart-home/examples/CLAUDE.example.md`](smart-home/examples/CLAUDE.example.md) and
+[`smart-home/examples/hook.example/`](smart-home/examples/hook.example/) (a hook that refuses any edit writing a real
+IP address into a test file).
 
 ### Exercise 2 · Stress-test the Plug watch spec (20 min)
 1. Read [`BRIEF.md`](smart-home/release/BRIEF.md), then [`plug-watch-spec.md`](smart-home/release/plug-watch-spec.md).
 2. In the same `smart-home/` folder: `/spec-stress-test release/plug-watch-spec.md .` (about 4 minutes).
-3. Read the blocking findings first.
-4. Sort each one: **the agent decides** (a small call, written down), **find it out** (only trying the real system
-   settles it), or **ask a person** (what the owner actually wants).
+3. Read the blocking findings first: each one would make two builds come out different.
+4. For each one, write down: you decide it, you take the agent's recommendation, or you'd check with someone else.
+   Keep your list: Exercise 5 compares it with the agent's.
 
-Finished example: [`SPEC_CHECK.example.md`](smart-home/release/SPEC_CHECK.example.md). In the report, "choice" means
-the agent decides.
+Finished example: [`SPEC_CHECK.example.md`](smart-home/release/SPEC_CHECK.example.md).
 
 ### Exercise 3 · Slice Plug watch into a work order (10 min)
 1. In `smart-home/`: `/piv-slice-epic release/plug-watch-spec.md` and tell it to write the work order to
    `release/work-order.md`, skip the tracker, and use `release/SPEC_CHECK.md` for the gaps (about 8 minutes).
-2. While it runs: is it one change? If not, which real reason to split applies?
-3. Check its slices: does every piece work end to end?
-4. Check its waits: blocking, or only nicer after?
+2. While it runs: is it one change (a single issue or ticket)? If not, which reason to split applies?
+3. Check each piece: does it work end to end?
+4. Check what it made wait: does that piece really need the other one first?
+
+`piv-slice-epic` does the same job as the split stage in Cole's factory (which has its own prompt).
 
 Finished example: [`smart-home/examples/work-order.example.md`](smart-home/examples/work-order.example.md).
 
 ### Exercise 4 · Send it back, or only a note? (5 min, a group discussion)
-Vote on six candidate review rules for Plug watch changes: does each one send the change back, or is it only a note?
-Then: which one can a script check instead of an agent? Cole writes the agreed rules into
-`smart-home/.claude/references/review-policy.md` live, starting from
+Vote on six candidate review rules: does each one send the change back, or is it only a note? Then: which could a
+script check instead of an agent? Your answers are what goes in a review policy, starting from
 [`templates/factory/policy/review.md`](templates/factory/policy/review.md). Finished example, with the script check as a test:
 [`smart-home/examples/review-policy.example.md`](smart-home/examples/review-policy.example.md).
 
-### Exercise 5 · Close the loops on Plug watch (10 min)
-1. Pick one likely miss in the release: patch it, or fix the system? Where would the fix live?
-2. Pick three numbers you'd watch while the release is built.
-3. Pick one signal from the plug or the bot that should propose the next work.
-4. Which autonomy step would that kind of work start on?
+### Exercise 5 · Let the agent bring you only the big calls (10 min)
+1. In `smart-home/`: `/settle-or-ask release/SPEC_CHECK.md` (about 2 minutes, plus your answers).
+2. Answer each question it brings you.
+3. Compare its sort with yours from Exercise 2: what did it ask that you'd have let it decide, or decide that you'd
+   want to be asked?
+4. Open `release/decisions.md`: every answer is written down, so no agent asks again.
 
-If you have logs from your own agent runs, the `opportunity-scan` skill can do step 1 for you: point it at one run,
-or at a few weeks. Finished example:
-[`smart-home/examples/close-the-loops.example.md`](smart-home/examples/close-the-loops.example.md).
+Finished example: [`smart-home/examples/decisions.example.md`](smart-home/examples/decisions.example.md).
 
 ---
 
@@ -123,7 +125,8 @@ Don't hand-write them from the template.
 | `plan-architecture` | A working session on how to build it: approach, data shape, one-way doors |
 | `plan-with-priorities` | Elicits your priorities before recommending options, with small spikes when you need to try alternatives |
 | `piv-slice-epic`, `plan-create-stories` | Slice a PRD or epic into tickets with a dependency graph |
-| **`spec-stress-test`** | **Built for this workshop.** Two independent probes and a lint test a PRD + spec before anyone builds from it, and sort every gap into a choice or a fact |
+| **`spec-stress-test`** | **Built for this workshop.** Two independent probes and a lint test a PRD + spec before anyone builds from it; every blocking gap gets a recommendation and how to settle it |
+| **`settle-or-ask`** | **Built for this workshop.** Works through a spec check: settles what the agent can, writes it down, and asks you only the calls that are yours |
 
 **The loop**
 
