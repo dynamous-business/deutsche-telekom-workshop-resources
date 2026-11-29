@@ -115,24 +115,24 @@ Each section points to its diagram in [`../diagrams/`](../diagrams/). D1 shows t
 
   Your answer starts the next step.
 - **Answer each question once.**
-  1. Answer it.
-  2. Write a ruling.
-  3. The same call about ten times becomes a policy line.
-  4. An advisor suggests and you compare.
-  5. Shadow mode ("would do, because...").
-  6. Then it acts.
+  1. Answer it, the first time it comes up.
+  2. Write it into the policy, so no stage asks you again.
+  3. Test an agent in shadow: it records what it would answer, so you can check its calls. Nothing acts on it.
+  4. Once its answers match yours, let it act on its own (today only the land gate has this switch).
+- **An orchestrator agent sits on the loop with you.** It starts the work, watches every run, reads the logs when
+  something fails, and brings you each decision with a recommendation. You talk to one agent, not to every run.
 
-Templates for rulings and policies: [`../templates/factory/policy/`](../templates/factory/policy/).
+Templates for policies (including `rulings.md`, the questions you already answered): [`../templates/factory/policy/`](../templates/factory/policy/).
 
 ## 6. Improve or extend itself (diagrams D8, D7)
 
-Three loops, at three different stages. All new work lands in your tracker, and you order it. Nothing enters on its
-own.
+Three loops, at three different stages. All new work lands in your tracker, and you pick what gets built. Nothing
+starts on its own.
 
 **1. Improve: the factory fixes the factory (D8).** The factory measures itself today; a person makes the change.
-- **Two loops.** The inner loop ships items. The outer loop changes the factory. Go in reactively, after one miss
+- **Two loops.** The inner loop ships items. The outer loop changes the factory. Go in reactively, after one mistake
   ("what would have prevented this?"), or proactively, every few weeks ("what keeps costing us?").
-- **Patch the bug, or fix the system.** If the same kind of miss will happen again, the fix is a ruling, a policy
+- **Patch the bug, or fix the system.** If the same kind of mistake will happen again, the fix is a policy
   line, a stage prompt, a spec template line, or a check. If it must never happen, make it a check or a hook.
 - **Measure the factory, not just the code.** Rounds to ready, sent back vs noted, recommendations taken, overrules
   by stage, what a shadow would have done vs what happened, cost and time per item. Read each as a question.

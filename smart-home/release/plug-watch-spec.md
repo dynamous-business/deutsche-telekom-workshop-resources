@@ -1,9 +1,9 @@
 # Plug watch: what the plug used today, what it cost, and when it's left on
 
 A deliberately imperfect PRD and spec for the next release of the smart home dashboard in this folder. Every
-exercise in the workshop uses it. In Exercise 2, run `spec-stress-test` on it against the code, then sort each gap:
-**the agent decides** (a small call it can make and write down), **find it out** (only an experiment against the
-real system settles it), or **ask a person** (only someone who owns the home can answer).
+exercise in the workshop uses it. In Exercise 2, run `/spec-stress-test` on it against the code, then write down for
+each blocking finding: you decide it, you take the agent's recommendation, or you'd check with someone else. In
+Exercise 5, `/settle-or-ask` settles what it can and writes every decision into a Decisions section at the end.
 
 ---
 

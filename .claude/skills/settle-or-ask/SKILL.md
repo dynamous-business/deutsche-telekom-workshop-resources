@@ -1,6 +1,6 @@
 ---
 name: settle-or-ask
-description: Work through the open findings in a spec check (SPEC_CHECK.md from spec-stress-test) the way an agent should when a person is on the loop rather than in it - settle every finding it can on its own, write each decision down, and bring the person only the calls that are really theirs, one question at a time, each with just enough context, two to four options with their cost, and a recommendation. Use after spec-stress-test, when the user says "settle the findings", "only ask me what matters", "work through the spec check", or runs /settle-or-ask.
+description: Work through the open findings in a spec check (SPEC_CHECK.md from spec-stress-test) the way an agent should when a person is on the loop rather than in it - settle every finding it can on its own, write each decision into the spec where the factory will read it, and bring the person only the calls that are really theirs, one question at a time, each with just enough context, two to four options with their cost, and a recommendation. Use after spec-stress-test, when the user says "settle the findings", "only ask me what matters", "work through the spec check", or runs /settle-or-ask.
 argument-hint: "[path/to/SPEC_CHECK.md] (default: the SPEC_CHECK.md next to the spec)"
 ---
 
@@ -19,7 +19,8 @@ make without writing it down costs the next agent.
 - The spec it checked (named at the top of the spec check), and the code in the current
   folder, read-only.
 
-Never edit the spec or the code. This skill only writes `decisions.md` next to the spec.
+Never edit the code. The only change to the spec is the `## Decisions` section this skill adds at its end (step 3):
+the spec is what the factory reads when the work goes in, so a decision written anywhere else would be asked again.
 
 ## 1. Sort every blocking finding
 
@@ -28,7 +29,7 @@ preference:
 
 | Bucket | When | What you do |
 |---|---|---|
-| **Already answered** | The code, the brief, the rules file or an earlier `decisions.md` already settles it | Quote where, and record it |
+| **Already answered** | The code, the brief, the rules file, the project's policy files, or the spec's own `## Decisions` section already settles it | Quote where, and record it |
 | **You decide** | Small and easy to change later, and nobody would care much which way it went (a format, a label, a retry count, an internal name) | Pick the sensible option and record it, with one line of why |
 | **Find out** | A fact about the real system that only trying it can settle (what a device or service really sends, how often, in what unit) | You cannot run it here: record the experiment, one line, and a safe default to build with until it is run |
 | **Ask** | It changes what the product does for someone (who is told, what happens to existing data, who can see it, money), or only a person knows the value | Ask the person (step 2) |
@@ -51,14 +52,16 @@ Every question has this shape:
 
 Keep it short. A person on the loop answers many of these a day.
 
-## 3. Write it all down
+## 3. Write it all down, where the factory will read it
 
-Write `decisions.md` next to the spec:
+Add a `## Decisions` section at the END of the spec (replace it if one is already there). Do not change any other
+line of the spec. The spec is the item the factory builds from, so every stage after this reads these decisions and
+nothing here is asked again.
 
 ```markdown
-# Decisions: <feature name>
+## Decisions
 
-Settled <date> from <path to SPEC_CHECK.md>. Every agent that builds from the spec reads this first.
+Settled <date> from <path to SPEC_CHECK.md>. Where this section and a line above disagree, this section wins.
 
 ## Asked you
 - **<finding, short>**: <the answer>. (<option picked: recommended or not>)
@@ -71,13 +74,20 @@ Settled <date> from <path to SPEC_CHECK.md>. Every agent that builds from the sp
 
 ## To find out
 - **<finding, short>**: <the experiment, one line>. Until then: <the safe default>
+
+## For your policy
+- <a decision that will come up again in other work, written as one policy line, and the stage whose policy it belongs in>
 ```
+
+Only put a decision under **For your policy** when it is a standing rule for the project (it would come up in the
+next spec too), not a one-off for this feature. Those lines are proposals: the person copies them into the project's
+policy files, which every stage reads for every item.
 
 ## 4. Tell the person, in plain text
 
 ```
 <n> blocking findings: <n> asked you, <n> decided by the agent, <n> already answered, <n> to find out.
-Decisions written to <path to decisions.md>.
+Decisions written into <path to the spec>, section Decisions. <n> proposed as policy lines.
 ```
 
 Then one line: which of the agent's own decisions is the one the person is most likely to
