@@ -12,11 +12,13 @@ T-Labs, shared for the workshop:
 
 ## The exercises, all on this folder
 
-1. **The foundation:** open your agent here and run `rules-create-global` to give it a rules file.
-2. **The spec:** run `/spec-stress-test release/plug-watch-spec.md .` here, and sort the gaps.
-3. **Factory design:** slice the release into a work order.
-4. **Confidence:** a group discussion on the review rules for the release.
-5. **Improve or extend:** what to measure, what the checks might notice, and which signal proposes the next work.
+1. **The foundation:** open your agent here, run `/rules-create-global` for a rules file, then `/hooks-create` to turn
+   one rule into a hook the agent can't skip.
+2. **The spec:** run `/spec-stress-test release/plug-watch-spec.md .` here, and sort the blocking findings.
+3. **Factory design:** run `/piv-slice-epic` to slice the release into a work order, and check its cut.
+4. **Confidence:** a group discussion: does each finding go back to the builder, or back to the plan?
+5. **Human on the loop:** run `/settle-or-ask release/SPEC_CHECK.md`, answer only the big calls, and find every decision
+   in the spec's Decisions section.
 
 None of them needs anything running. If you want to see the dashboard with numbers in it, run a local hub:
 
