@@ -12,7 +12,7 @@ and a person answers only the decisions that are really theirs. You don't need t
 principles work in any pipeline.
 
 - **Start here:** [`principles/`](principles/README.md), everything on one page.
-- **Diagrams:** [`diagrams/`](diagrams/). Open them full screen and zoom in.
+- **Slides:** [`slides/telekom-tlabs-workshop-slides.pptx`](slides/telekom-tlabs-workshop-slides.pptx), the workshop deck.
 
 ---
 
@@ -105,12 +105,12 @@ Finished example: [`answers/plug-watch-spec.decided.example.md`](answers/plug-wa
 
 | Where | What |
 |---|---|
-| [`principles/`](principles/) | Everything the workshop teaches, on one page |
-| [`diagrams/`](diagrams/) | The diagrams, plus Excalidraw sources in `diagrams/source/` |
 | [`slides/`](slides/) | The deck |
+| [`principles/`](principles/) | Everything the workshop teaches, on one page |
 | [`smart-home/`](smart-home/) | The running example: the smart home system and the Plug watch release |
 | [`templates/factory/`](templates/factory/) | `MISSION.md` and policy templates: rulings, review, land, discoveries, and what a good question looks like |
 | [`.claude/`](.claude/) | The AI layer: skills (including `spec-stress-test`), subagents, references, hooks |
+| [`diagrams/`](diagrams/) | Background diagrams, with Excalidraw sources in `diagrams/source/` |
 
 ### The AI Layer (`.claude/`)
 
