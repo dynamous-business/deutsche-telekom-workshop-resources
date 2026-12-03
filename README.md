@@ -11,8 +11,8 @@ The answers come from a software factory that runs every day: work goes in, agen
 and a person answers only the decisions that are really theirs. You don't need to adopt that factory. The
 principles work in any pipeline.
 
-- **Start here:** [`principles/`](principles/README.md), everything on one page.
 - **Slides:** [`slides/telekom-tlabs-workshop-slides.pptx`](slides/telekom-tlabs-workshop-slides.pptx), the workshop deck.
+- **The principles:** [`principles/`](principles/README.md), everything on one page, each with its slide numbers.
 
 ---
 
