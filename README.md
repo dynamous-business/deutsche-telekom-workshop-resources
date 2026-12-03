@@ -59,8 +59,8 @@ yourself or follow along on Cole's screen: he does every one live.
 3. Find a rule that should be a guarantee, or think of one yourself.
 4. Run `/hooks-create <your rule>` to turn it into a hook the agent can't skip (about 3 minutes).
 
-Finished examples: [`smart-home/examples/CLAUDE.example.md`](smart-home/examples/CLAUDE.example.md) and
-[`smart-home/examples/hook.example/`](smart-home/examples/hook.example/) (a hook that refuses any edit writing a real
+Finished examples: [`answers/CLAUDE.example.md`](answers/CLAUDE.example.md) and
+[`answers/hook.example/`](answers/hook.example/) (a hook that refuses any edit writing a real
 IP address into a test file).
 
 ### Exercise 2 · Stress-test the Plug watch spec (20 min)
@@ -70,7 +70,7 @@ IP address into a test file).
 4. For each one, write down: you decide it, you take the agent's recommendation, or you'd check with someone else.
    Keep your list: Exercise 5 compares it with the agent's.
 
-Finished example: [`SPEC_CHECK.example.md`](smart-home/release/SPEC_CHECK.example.md).
+Finished example: [`SPEC_CHECK.example.md`](answers/SPEC_CHECK.example.md).
 
 ### Exercise 3 · Slice Plug watch into a work order (10 min)
 1. In `smart-home/`: `/piv-slice-epic release/plug-watch-spec.md` and tell it to write the work order to
@@ -81,7 +81,7 @@ Finished example: [`SPEC_CHECK.example.md`](smart-home/release/SPEC_CHECK.exampl
 
 `piv-slice-epic` does the same job as the split stage in Cole's factory (which has its own prompt).
 
-Finished example: [`smart-home/examples/work-order.example.md`](smart-home/examples/work-order.example.md).
+Finished example: [`answers/work-order.example.md`](answers/work-order.example.md).
 
 ### Exercise 4 · Back to the builder, or back to the plan? (5 min, a group discussion)
 When a check finds something the change got wrong, it goes back either to the builder (fix it inside the same plan)
@@ -97,7 +97,7 @@ That rule is what goes in a review policy, starting from
 4. Open the spec: every answer is now in its `## Decisions` section, so the factory never asks again. Decisions that
    will come up again in other work are proposed as policy lines ("For your policy").
 
-Finished example: [`smart-home/examples/plug-watch-spec.decided.example.md`](smart-home/examples/plug-watch-spec.decided.example.md).
+Finished example: [`answers/plug-watch-spec.decided.example.md`](answers/plug-watch-spec.decided.example.md).
 
 ---
 
