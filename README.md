@@ -180,14 +180,17 @@ session.
 
 - **Rules:** keep `AGENTS.md` as the one source of truth, and a one-line `CLAUDE.md` containing `@AGENTS.md` so
   Claude Code loads the same file. Pi reads `AGENTS.md` (or `CLAUDE.md`) from the working directory and its parents.
-- **Skills:** Claude Code reads `.claude/skills/`. Point Pi at the same folder in `.pi/settings.json`:
+- **Skills:** Claude Code reads `.claude/skills/` from the folder you open it in and its parents. Pi reads
+  `.pi/settings.json` only from the folder you start it in, so `smart-home/.pi/settings.json` (already in this repo)
+  points it at the same skills:
 
   ```json
-  { "skills": ["../.claude/skills"] }
+  { "skills": ["../../.claude/skills"] }
   ```
 
-  This is Pi's own documented setup for Claude Code skills. Pi loads project-level skills and settings only once
-  you trust the project (or for a single run with `pi --approve`).
+  Start Pi in `smart-home/` and trust the project when it asks (or run `pi --approve` for one session): Pi loads
+  project skills only after that. In Pi a skill runs as `/skill:<name>`, for example
+  `/skill:spec-stress-test release/plug-watch-spec.md .`
 
 - **Hooks:** Claude Code hooks live in `.claude/settings.json`. Pi's equivalent is an extension (`pi.on(...)`
   events, the same mechanism as a provider extension in `.pi/extensions/`).
